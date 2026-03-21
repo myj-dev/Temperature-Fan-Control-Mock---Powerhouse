@@ -1,0 +1,87 @@
+# ==========================================
+# STM32CubeIDE .gitignore Template
+# ==========================================
+
+# Eclipse/STM32CubeIDE specific files
+.settings/
+.metadata/
+.project
+.cproject
+*.launch
+
+# Build output directories
+Debug/
+debug/
+Release/
+release/
+build/
+Build/
+
+# Compiled object files
+*.o
+*.obj
+*.elf
+
+# Linker output
+*.map
+*.lst
+*.lss
+
+# Binary files
+*.bin
+*.hex
+*.axf
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects
+*.so
+*.so.*
+*.dll
+*.dylib
+
+# Debug files
+*.su
+*.dSYM/
+*.pdb
+*.idb
+
+# Dependency files
+*.d
+*.dep
+
+# Prerequisites
+*.d
+
+# Executables
+*.exe
+*.out
+*.app
+
+# STM32CubeMX backup files
+*.ioc.bak
+*.mxproject
+.mxproject
+
+# TouchGFX generated files (if applicable)
+TouchGFX/build/
+TouchGFX/generated/
+
+# IDE user-specific files
+*.user
+*.suo
+*.sdf
+
+# Editor backup files
+*~
+*.swp
+*.swo
+*.bak
+
+# OS generated files
+.DS_Store
+Thumbs.db
