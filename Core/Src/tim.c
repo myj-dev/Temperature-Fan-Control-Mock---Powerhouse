@@ -127,12 +127,17 @@ void HAL_TIM_PWM_DutyChange(uint8_t new_duty) {
   // 計算比較值 (防止除以零或溢出)
   uint32_t compare_value = (new_duty_percent * (period + 1)) / 100;
 
+  if (new_duty == 0) {
+    HAL_TIM_PWM_MspDeInit(&htim3);
+  }
+
   // 限制範圍 (可選，確保不超過 ARR)
   if (compare_value > period)
     compare_value = period;
 
   // 動態修改
   __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, compare_value);
+  HAL_TIM_PWM_MspInit(&htim3);
 }
 
 /**
