@@ -34,7 +34,12 @@ void App_ButtonHandleTask(timer_id_t id, void *user_data) {
       /* Toggle current auto/manual mode */
       Control_SetAutoMode(!Control_GetAutoMode());
     } else if (btnValue == BTN_DUTY) {
+      if (Control_GetAutoMode()) {
+        /* not manual mode */
+        return;
+      }
       float currentDuty = HAL_TIM_GetPWMDuty(0);
+      /* to simplify the float value comparation */
       int32_t intDuty = (int32_t)(currentDuty * 1000 + 0.5);
       if (intDuty == 0) {
         HAL_TIM_PWM_DutyChange(50);
@@ -49,8 +54,32 @@ void App_ButtonHandleTask(timer_id_t id, void *user_data) {
   }
 }
 
+void App_SensorUpdateTask(timer_id_t id, void *user_data) {
+  /* update sensors data in 500 ms interval */
+  MockSensors_Step500ms();
+}
 
-void App_ControlTask(void) {}
+void App_AutoControlTask(void) {
+  if (!Control_GetAutoMode()) {
+    /* not auto mode */
+    return;
+  }
+
+  /* Get filtered sensor data */
+  FilteredSensorData filtered_data = MockSensors_GetFilteredData();
+
+  /* Prepare control inputs */
+  ControlInputs inputs;
+  inputs.temperature_c = filtered_data.temperature_c;
+  inputs.air_quality_index = filtered_data.air_quality_index;
+  inputs.sensor_valid = filtered_data.valid;
+  inputs.setpoint_c = 25.0f;  /* Target temperature: 25°C */
+  inputs.kp = 5.0f;           /* Proportional gain */
+
+  /* Compute duty via P-controller and apply */
+  uint8_t duty = Control_ComputeAutoDuty(&inputs);
+  HAL_TIM_PWM_DutyChange(duty);
+}
 
 void App_Init(void) {
   Buttons_Init();
@@ -60,13 +89,14 @@ void App_Init(void) {
       timer_start(1000, TIMER_MODE_PERIODIC, App_StatusPrintTask, 0);
   App_ButtonHandleTaskTimerId =
       timer_start(5, TIMER_MODE_PERIODIC, App_ButtonHandleTask, 0);
+  timer_start(500, TIMER_MODE_PERIODIC, App_SensorUpdateTask, 0);
 }
 
 void App_Process(void) {
   /* TODO(candidates): implement periodic sensor update, control loop, and UART
    * status logic. */
   timer_tick_handler();
-  App_ControlTask();
+  App_AutoControlTask();
 }
 
 void App_OnButtonModePressed(void) { Buttons_OnModeButtonPressed(); }
