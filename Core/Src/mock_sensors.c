@@ -14,15 +14,15 @@
 #include <string.h>
 
 /* ============================================
-   滤波器配置参数
+    Filter Configuration Parameters
    ============================================ */
 
-// 温度低通滤波系数 (α = 0.2, 截止频率约 0.8Hz @ 2Hz采样率)
-// 越大响应越快，越小滤波越强
+// First-order low-pass filter coefficient (α = 0.2, cutoff frequency approx 0.8Hz @ 2Hz sampling rate)
+// Larger value yields faster response, stronger filtering
 #define TEMP_ALPHA_NUMERATOR 1
 #define TEMP_ALPHA_DENOMINATOR 5
 
-// 空气质量滑动窗口大小 (中值滤波 + 移动平均)
+// Air quality sliding window size (median filter + moving average)
 #define AQI_WINDOW_SIZE 5
 #define AQI_MEDIAN_IDX 2 // 中位数索引 (5个元素排序后的中间)
 
