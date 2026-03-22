@@ -11,6 +11,7 @@
 #define CONTROL_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 typedef struct
 {
@@ -22,6 +23,9 @@ typedef struct
 } ControlInputs;
 
 uint8_t Control_ComputeAutoDuty(const ControlInputs *inputs);
+
+void Control_SetAutoMode(bool autoMode);
+bool Control_GetAutoMode(void);
 
 #endif /* CONTROL_H */
 
