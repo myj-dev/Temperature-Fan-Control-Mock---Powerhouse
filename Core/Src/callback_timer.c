@@ -1,6 +1,6 @@
 /**
  * @file timer.c
- * @brief 回調定時器模組實現
+ * @brief Timer module implementation
  */
 
 #include "callback_timer.h"
@@ -11,7 +11,7 @@ static timer_instance_t s_timers[TIMER_MAX_INSTANCES];
 static volatile bool s_in_callback = false;
 
 /**
- * @brief 初始化定時器模組
+ * @brief Initialize timer module
  */
 void timer_init(void) {
   for (int i = 0; i < TIMER_MAX_INSTANCES; i++) {
